@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine ❤️</title>
+
+<style>
+    /* Body with Lotso background */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+        position: relative;
+        background: url('LOTSO 1.jfif') no-repeat center center/cover;
+    }
+
+    /* Overlay to make text readable */
+    body::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(255, 255, 255, 0.6);
+        z-index: 0;
+    }
+
+    .container {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        position: relative;
+        max-width: 400px;
+        z-index: 1;
+    }
+
+    /* Main heading with Monotype Corsiva */
+    h1#mainHeading {
+        font-family: "Monotype Corsiva", cursive;
+        color: #ff4d6d;
+        font-size: 2.2em;
+        margin-bottom: 10px;
+    }
+
+    .buttons {
+        margin-top: 20px;
+    }
+
+    button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: 0.3s;
+        position: relative;
+    }
+
+    #yesBtn {
+        background-color: #ff4d6d;
+        color: white;
+        margin-right: 20px;
+        border: 2px solid #ff1e4d;
+    }
+
+    #yesBtn:hover {
+        background-color: #ff1e4d;
+        transform: scale(1.1);
+    }
+
+    #noBtn {
+        background-color: #999;
+        color: white;
+        position: absolute;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .crime-warning {
+        color: #888;
+        font-size: 14px;
+        margin-top: 15px;
+        font-style: italic;
+    }
+
+    .date {
+        font-size: 18px;
+        color: #ff4d6d;
+        font-weight: bold;
+        margin-top: 20px;
+    }
+
+    .love-message {
+        font-size: 18px;
+        color: #555;
+        margin-top: 15px;
+        line-height: 1.6;
+    }
+
+    .framed {
+        border: 2px solid #ff4d6d;
+        padding: 15px;
+        border-radius: 15px;
+        margin-top: 15px;
+        animation: glow 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+        from { box-shadow: 0 0 5px #ff4d6d, 0 0 10px #ff4d6d50; }
+        to { box-shadow: 0 0 20px #ff4d6d, 0 0 30px #ff4d6d80; }
+    }
+
+    .heart {
+        font-size: 50px;
+        margin-top: 15px;
+        animation: float 1s infinite alternate;
+    }
+
+    @keyframes float {
+        from { transform: translateY(0); }
+        to { transform: translateY(-10px); }
+    }
+
+    #shareLink {
+        display: block;
+        margin-top: 20px;
+        font-size: 18px;
+        color: #ff4d6d;
+        text-decoration: none;
+        border: 2px solid #ff4d6d;
+        border-radius: 10px;
+        padding: 10px 15px;
+        transition: 0.3s;
+        cursor: pointer;
+    }
+
+    #shareLink:hover {
+        background-color: #ff4d6d;
+        color: white;
+        transform: scale(1.05);
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Share link -->
+    <a href="#" id="shareLink">1 NEW MESSAGE</a>
+    <h5 id="clickMessage">Click to open</h5>
+
+    <!-- Hidden invitation content -->
+    <div id="invitation" class="hidden">
+        <h1 id="mainHeading">WILL YOU BE MY VALENTINE?</h1>
+
+        <div class="buttons">
+            <button id="yesBtn">Yes ❤️</button>
+            <button id="noBtn">No 💔</button>
+        </div>
+
+        <div class="crime-warning" id="crimeWarning">*ITS A CRIME TO SAY NO!!*</div>
+
+        <div id="response" class="hidden">
+            <div class="date">HAPPY VALENTINES DAY LOVE ❤❤❤ </div>
+
+            <div class="love-message framed">
+                <p><strong>WHEN:</strong> </p>
+		<p>February 13, 2026 </p>
+                <p><strong>WHERE:</strong></p>
+		<p>1st Stop (3pm-4pm) - Self Portrait Photoshoot </p>
+		<p>2nd Stop - Venice Grand Canal (McKinley) </p>
+		<p>3rd Stop (6:30pm-7:30pm) - Dinner at TGIF </p>
+		<p>4th Stop - Stroll at McKinley or Up Town </p>
+            </div>
+
+            
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const shareLink = document.getElementById("shareLink");
+    const invitation = document.getElementById("invitation");
+    const clickMessage = document.getElementById("clickMessage");
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const response = document.getElementById("response");
+    const mainHeading = document.getElementById("mainHeading");
+    const crimeWarning = document.getElementById("crimeWarning");
+
+    // Clicking the share link shows invitation and hides "Click to open"
+    shareLink.addEventListener("click", (e) => {
+        e.preventDefault();
+        invitation.classList.remove("hidden");
+        shareLink.style.display = "none";
+
+        if (clickMessage) clickMessage.style.display = "none";
+
+        // Optional: copy URL silently
+        navigator.clipboard.writeText(window.location.href)
+            .catch(err => console.log('Failed to copy: ', err));
+    });
+
+    // Yes button behavior
+    yesBtn.addEventListener("click", () => {
+        response.classList.remove("hidden");
+        yesBtn.style.display = "none";
+        noBtn.style.display = "none";
+        mainHeading.style.display = "none";
+        crimeWarning.style.display = "none";
+    });
+
+    // No button avoids mouse
+    noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    });
+</script>
+
+</body>
+</html>
